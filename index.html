@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubham Balaji Gharde | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-card: #111827;
+      --bg-nav: rgba(11, 17, 32, 0.85);
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --border: #1e293b;
+      --success: #10b981;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--bg-nav);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Layout Helpers */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 3rem;
+    }
+
+    .section-title {
+      font-size: 1.85rem;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 50%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 2px;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 7rem;
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2.5rem;
+      flex-wrap: wrap-reverse;
+    }
+
+    .hero-text {
+      flex: 1 1 420px;
+    }
+
+    .hero-img {
+      flex: 0 0 240px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-pic {
+      width: 220px;
+      height: 220px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.25);
+    }
+
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      max-width: 680px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg-card);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* Cards & Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.5);
+      transform: translateY(-4px);
+    }
+
+    .card h3 {
+      color: #fff;
+      margin-bottom: 0.4rem;
+      font-size: 1.2rem;
+    }
+
+    .meta {
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .card p, .card li {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card ul {
+      margin-top: 0.75rem;
+      padding-left: 1.2rem;
+    }
+
+    .card ul li {
+      margin-bottom: 0.4rem;
+    }
+
+    /* Skill Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .tag {
+      background: rgba(99, 102, 241, 0.12);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+    }
+
+    .tag-highlight {
+      background: rgba(16, 185, 129, 0.12);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 0.6rem;
+      font-weight: 600;
+    }
+
+    .verify-link {
+      display: inline-block;
+      margin-top: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .verify-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .contact-card a {
+      color: var(--text);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-card a:hover {
+      color: var(--accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 3rem;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hero-inner {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .badge {
+        margin: 0 auto 1.25rem;
+      }
+
+      .btn-group {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        background: var(--bg-card);
+        flex-direction: column;
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <a href="#home" class="logo">Shubham<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Certifications</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <span class="badge">Open to Entry-Level Software &amp; AI Roles</span>
+        <h1>Shubham Balaji Gharde</h1>
+        <h2>BCA Final-Year Student | AI, Python &amp; Cybersecurity</h2>
+        <p>
+          Driven and detail-oriented Bachelor of Computer Applications (BCA) student with hands-on
+          experience in Python, Java, SQL, Computer Vision, and AI application development.
+          Top performer in specialized Cyber Security with AI training, passionate about building
+          scalable, secure, and automated software solutions.
+        </p>
+        <div class="btn-group">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Get in Touch</a>
+        </div>
+      </div>
+
+      <div class="hero-img">
+        <img src="passport_img_sp.png" alt="Shubham Balaji Gharde" class="profile-pic" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2 class="section-title">Core Competencies</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Programming &amp; Web</h3>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">Java</span>
+          <span class="tag">C Programming</span>
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Data, AI &amp; Tools</h3>
+        <div class="tags">
+          <span class="tag">SQL</span>
+          <span class="tag">DBMS</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">OpenCV</span>
+          <span class="tag">Computer Vision</span>
+          <span class="tag">AI Integration</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Security &amp; Concepts</h3>
+        <div class="tags">
+          <span class="tag">OOP</span>
+          <span class="tag">OWASP Top 10</span>
+          <span class="tag">VAPT</span>
+          <span class="tag">Data Analysis</span>
+          <span class="tag">Problem Solving</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience">
+    <h2 class="section-title">Experience</h2>
+    <div class="card">
+      <h3>AI Web Development Intern</h3>
+      <span class="meta">InAmigos Foundation (via Internshala) &bull; Internship</span>
+      <ul>
+        <li>Assisted in integrating artificial intelligence features into modern web application workflows to enhance automation and interactive user experience.</li>
+        <li>Applied core HTML, CSS, and backend scripting to build dynamic and responsive user interfaces.</li>
+        <li>Collaborated with team members to debug code, optimize application logic, and follow standard software development practices.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>AI-Based Anti-Theft Security System</h3>
+        <span class="meta">Python &bull; OpenCV &bull; Computer Vision &bull; Automation</span>
+        <ul>
+          <li><strong>Multi-Layered Authentication:</strong> Integrated live facial recognition on startup with password and Gmail OTP fallback verification to prevent unauthorized access.</li>
+          <li><strong>Intruder Detection &amp; Alerts:</strong> Automated real-time intruder photo capture, audio alarm triggers, and instant Telegram alert notifications upon failed access attempts.</li>
+          <li><strong>Automated Monitoring:</strong> Built continuous background monitoring workflows in Python using OpenCV and automated startup triggers for hands-free security.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>E-Gram Panchayat</h3>
+        <span class="meta">Web Development &bull; HTML5 &bull; CSS3 &bull; DBMS / SQL</span>
+        <ul>
+          <li><strong>Digital Citizen Services:</strong> Built a web-based platform to digitize village-level administrative services, making records and applications easier for citizens to access.</li>
+          <li><strong>Records &amp; Grievance Management:</strong> Designed structured workflows for managing community notices, certificates, and resident queries efficiently.</li>
+          <li><strong>User-Friendly Interface:</strong> Created a clean, responsive layout focused on accessibility and straightforward navigation for both administrators and villagers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications">
+    <h2 class="section-title">Certifications</h2>
+    <div class="grid-3">
+      <div class="card">
+        <span class="tag-highlight">Top Performer</span>
+        <h3>Cyber Security with AI Training</h3>
+        <span class="meta">Internshala Trainings &amp; IITM Pravartak &bull; June 2026</span>
+        <p>8-week training covering Information Security basics, Computer Networking, Web Development, Information Gathering, OWASP Top 10 VAPT, automating VAPT, and vulnerability reporting.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.82rem;">Cert No: <code>c5b77ilvjk0</code></p>
+        <a href="https://trainings.internshala.com/verify_certificate" target="_blank" rel="noopener" class="verify-link">Verify Certificate &rarr;</a>
+      </div>
+
+      <div class="card">
+        <span class="tag-highlight">94 / 100 Marks &bull; 4 Credits</span>
+        <h3>Cyber Security Course (UG Level)</h3>
+        <span class="meta">SRTM University, Nanded &amp; Skills Factory &bull; Nov 2026</span>
+        <p>Completed as per UGC guidelines covering Cyber Crime &amp; Cyber Law, Social Media Security, E-Commerce &amp; Digital Payments, Digital Device Security, and Cyber Security Tools.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag-highlight">Practical Certification</span>
+        <h3>Building Generative AI Apps to Talk to Your Data</h3>
+        <span class="meta">GeeksforGeeks</span>
+        <p>Mastered LLM application workflows, data ingestion techniques, and conversational query tools for building data-aware AI applications.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <span class="meta">MGM's College of CS &amp; IT &bull; Pursuing (3rd Year)</span>
+        <p>Focused on software engineering, DBMS, object-oriented programming, and applied AI.</p>
+      </div>
+      <div class="card">
+        <h3>HSC (12th) – Science Stream</h3>
+        <span class="meta">Maharashtra State Board &bull; Feb 2024</span>
+        <p>Secured <strong>76.00%</strong> (456 / 600)</p>
+      </div>
+      <div class="card">
+        <h3>SSC (10th)</h3>
+        <span class="meta">Maharashtra State Board &bull; Mar 2022</span>
+        <p>Secured <strong>87.40%</strong> (437 / 500)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-grid">
+      <div class="card contact-card">
+        <h3>Email</h3>
+        <p><a href="mailto:ghardeshubham2@gmail.com">ghardeshubham2@gmail.com</a></p>
+      </div>
+      <div class="card contact-card">
+        <h3>Phone</h3>
+        <p><a href="tel:+919579118809">+91 9579118809</a></p>
+      </div>
+      <div class="card contact-card">
+        <h3>Location</h3>
+        <p>Maharashtra, India</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Shubham Balaji Gharde. Built with HTML, CSS &amp; JavaScript.</p>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
+```[cite: 1, 2, 3, 4]
